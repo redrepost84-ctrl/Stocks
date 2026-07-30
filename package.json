@@ -1,0 +1,38 @@
+{
+  "name": "stocks-game",
+  "version": "1.0.0",
+  "description": "Stocks multiplayer prototype",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "server": "node server.js"
+  },
+  "build": {
+    "appId": "com.stocks.game",
+    "productName": "$tocks",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis"
+    }
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "nodemailer": "^9.0.3",
+    "socket.io": "^4.8.3"
+  },
+  "devDependencies": {
+    "electron": "^43.2.0",
+    "electron-builder": "^26.15.3",
+    "electron-winstaller": "^5.4.4",
+    "innosetup-compiler": "^6.3.1"
+  }
+}
