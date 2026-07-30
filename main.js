@@ -1,4 +1,5 @@
 const { app, BrowserWindow, ipcMain } = require('electron');
+app.disableHardwareAcceleration();
 const { fork, spawn } = require('child_process');
 const path = require('path');
 const fs = require('fs');
@@ -13,6 +14,7 @@ function createWindow() {
     mainWindow = new BrowserWindow({
         width: 1280,
         height: 720,
+        title: '($Stocks)',
         webPreferences: {
             nodeIntegration: false,
             contextIsolation: true,
