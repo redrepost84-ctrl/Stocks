@@ -19,7 +19,15 @@ app.use(express.json());
 // Serve the static frontend files
 app.use(express.static(path.join(__dirname)));
 
-const DB_FILE = path.join(__dirname, 'users.json');
+const os = require('os');
+const appDataPath = process.env.APPDATA || (process.platform == 'darwin' ? process.env.HOME + '/Library/Application Support' : process.env.HOME + "/.local/share");
+const gameDataDir = path.join(appDataPath, '$tocksGame');
+
+if (!fs.existsSync(gameDataDir)) {
+    fs.mkdirSync(gameDataDir, { recursive: true });
+}
+
+const DB_FILE = path.join(gameDataDir, 'users.json');
 
 // Initialize DB if it doesn't exist
 if (!fs.existsSync(DB_FILE)) {
@@ -38,7 +46,7 @@ function saveUsers(users) {
 }
 
 // --- Global Market State ---
-const STOCKS_FILE = path.join(__dirname, 'data', 'stocks.json');
+const STOCKS_FILE = path.join(gameDataDir, 'stocks.json');
 let allStocks = [];
 
 function loadStocks() {

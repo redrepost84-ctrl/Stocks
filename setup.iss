@@ -4,13 +4,13 @@ AppVersion=1.0.0
 DefaultDirName={autopf}\$tocks
 DefaultGroupName=$tocks
 OutputDir=installer
-OutputBaseFilename=StocksGameFinalSetup_v2
+OutputBaseFilename=StocksGameFinalSetup
 Compression=lzma
 SolidCompression=yes
 SetupIconFile=C:\Users\admin\Documents\$tocks\icon.ico
 
 [Files]
-Source: "C:\Users\admin\Documents\$tocks\stocks-game-final-win32-x64\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "C:\Users\admin\Documents\$tocks\$tocks-win32-x64\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\$tocks"; Filename: "{app}\$tocks.exe"
