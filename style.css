@@ -1,0 +1,1046 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #1a1a1a;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.ui-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+}
+
+.ui-element {
+    pointer-events: auto;
+}
+
+#game-title {
+    width: 350px;
+    height: auto;
+    margin-top: 3vh;
+    transform: translateY(100vh);
+    animation: slideUpTitle 0.8s cubic-bezier(0.1, 1, 0.2, 1) forwards;
+}
+
+#player-money-display {
+    transform: translateY(100vh);
+    opacity: 0;
+    animation: slideUpTitle 0.8s cubic-bezier(0.1, 1, 0.2, 1) 0.1s forwards;
+}
+
+.buttons-container {
+    position: absolute;
+    bottom: 10vh;
+    height: 150px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.button-wrapper {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.button-icon {
+    width: 150px;
+    height: auto;
+}
+
+.button-label {
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-top: 10px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    letter-spacing: 2px;
+}
+
+#btn-stocks {
+    transform: translateY(100vh) translateX(-180px);
+    animation: slideUpStocks 0.8s cubic-bezier(0.1, 1, 0.2, 1) 0.2s forwards;
+}
+
+#btn-tutorial {
+    transform: translateY(100vh) translateX(0px);
+    animation: slideUpTutorial 0.8s cubic-bezier(0.1, 1, 0.2, 1) 0.3s forwards;
+}
+
+#btn-portfolio {
+    transform: translateY(100vh) translateX(180px);
+    animation: slideUpPortfolio 0.8s cubic-bezier(0.1, 1, 0.2, 1) 0.4s forwards;
+}
+
+@keyframes slideUpTitle {
+    0% { transform: translateY(100vh); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideUpStocks {
+    0% { transform: translateY(100vh) translateX(-180px); opacity: 0; }
+    100% { transform: translateY(0) translateX(-180px); opacity: 1; }
+}
+
+@keyframes slideUpTutorial {
+    0% { transform: translateY(100vh) translateX(0px); opacity: 0; }
+    100% { transform: translateY(0) translateX(0px); opacity: 1; }
+}
+
+@keyframes slideUpPortfolio {
+    0% { transform: translateY(100vh) translateX(180px); opacity: 0; }
+    100% { transform: translateY(0) translateX(180px); opacity: 1; }
+}
+
+/* Modal Styles */
+.modal {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+    z-index: 100;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.modal-content {
+    background-color: #2a2a2a;
+    width: 80%;
+    max-width: 900px;
+    height: 80%;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transform: translateY(100vh);
+    opacity: 0;
+}
+
+.modal.open .modal-content {
+    animation: slideUpModal 0.6s cubic-bezier(0.1, 1, 0.2, 1) forwards;
+}
+
+@keyframes slideUpModal {
+    0% { transform: translateY(50vh); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+.modal.no-anim .modal-content {
+    animation: none !important;
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+}
+
+.modal-topbar {
+    background-color: #1f1f1f;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #333;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    background-color: #333;
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    margin-left: 15px;
+}
+
+.search-icon {
+    margin-right: 8px;
+    color: #aaa;
+}
+
+#search-input {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    width: 250px;
+}
+
+.close-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 1;
+    margin-right: 15px;
+    transition: transform 0.2s;
+}
+
+.icon-btn:hover {
+    transform: rotate(45deg);
+}
+
+.pagination .icon-btn:hover {
+    transform: scale(1.1);
+}
+
+.modal-body-split {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    padding: 10px 20px;
+}
+
+.preview-sidebar-container {
+    width: 65px;
+    display: flex;
+    flex-direction: column;
+    margin-right: 15px;
+}
+
+.list-header-spacer {
+    height: 40px; /* matches list-header height */
+}
+
+.preview-scroll-area {
+    flex: 1;
+    overflow: hidden; /* we control scroll via JS */
+    border: 1px solid #444;
+    border-radius: 4px;
+    background-color: #222;
+}
+
+.main-list-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.list-header, .list-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    padding: 0 15px;
+    align-items: center;
+}
+
+.list-header {
+    height: 40px;
+    font-weight: bold;
+    color: #888;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    border-bottom: 2px solid #333;
+}
+
+.list-row {
+    height: 70px;
+    border-bottom: 1px solid #333;
+}
+
+.scrollable-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.list-row:hover {
+    background-color: #333;
+}
+
+.col-symbol { font-weight: bold; }
+.list-row .col-symbol { color: #00e676; font-size: 1.1rem; }
+.col-name { font-size: 1.1rem; }
+.col-price { font-family: monospace; font-size: 1.2rem; }
+
+.preview-item {
+    height: 70px; /* Must perfectly match list-row height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid transparent;
+}
+
+.preview-img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #444;
+}
+
+.pagination {
+    background-color: #1f1f1f;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: 2px solid #333;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.page-arrow {
+    cursor: pointer;
+    padding: 0 20px;
+    color: #aaa;
+}
+
+.page-arrow:hover {
+    color: white;
+}
+
+/* Global Currency UI */
+.title-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.money-display {
+    color: #00e676;
+    font-weight: bold;
+    font-size: 2.5rem;
+    font-family: monospace;
+    text-shadow: 0 2px 5px rgba(0,230,118,0.4);
+    margin-top: 10px;
+}
+
+.small-money {
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-left: 20px;
+}
+
+/* Detailed Stock Modal */
+.detail-topbar {
+    background-color: #1f1f1f;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #333;
+}
+
+.back-btn {
+    background: transparent;
+    border: none;
+    color: #ccc;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    color: white;
+}
+
+.detail-topbar-center {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.detail-body-split {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    padding: 20px;
+    gap: 20px;
+}
+
+.detail-left-panel {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-right-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #222;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    overflow-y: auto;
+}
+
+/* Chart Header */
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    font-family: monospace;
+    font-size: 1.1rem;
+    color: #ccc;
+    background-color: #1f1f1f;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.range-btn {
+    background-color: #444;
+    color: white;
+    border: none;
+    padding: 2px 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.range-btn:hover {
+    background-color: #555;
+}
+
+/* Chart Area */
+.chart-container {
+    flex: 1;
+    background-color: #3b3a36; /* brownish grey from screenshot */
+    border: 1px solid #555;
+    border-radius: 6px;
+    position: relative;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+#detail-chart-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Trading Panel */
+.trading-panel {
+    display: flex;
+    gap: 30px;
+    background-color: #1f1f1f;
+    padding: 15px;
+    border-radius: 6px;
+    align-items: center;
+}
+
+.trading-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.trade-btn {
+    padding: 15px 30px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.btn-buy { background-color: #00e676; }
+.btn-buy:hover { background-color: #00c853; }
+.btn-buy:active { transform: translateY(2px); }
+
+.btn-sell { background-color: #ff1744; }
+.btn-sell:hover { background-color: #d50000; }
+.btn-sell:active { transform: translateY(2px); }
+
+.trading-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.profit-pos { color: #00e676; }
+.profit-neg { color: #ff1744; }
+.profit-neutral { color: #888; }
+
+/* Right Panel Details */
+.detail-preview-frame {
+    width: 150px;
+    height: 150px;
+    background-color: #111;
+    border: 2px solid #555;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+#detail-preview-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.detail-symbol {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #888;
+    margin-bottom: 10px;
+}
+
+.detail-price {
+    font-size: 1.8rem;
+    font-family: monospace;
+    font-weight: bold;
+    color: white;
+}
+
+.topbar-left, .topbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.detail-stock-title {
+    font-size: 2rem;
+    color: white;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+#detail-preview-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+#detail-transaction-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+}
+
+#transaction-title {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.transaction-input-container {
+    margin-bottom: 10px;
+}
+
+#transaction-input {
+    width: 100px;
+    padding: 10px;
+    font-size: 1.5rem;
+    text-align: center;
+    background-color: #333;
+    border: 2px solid #555;
+    color: white;
+    border-radius: 6px;
+    outline: none;
+}
+
+#transaction-input:focus {
+    border-color: #00e676;
+}
+
+.transaction-error {
+    color: #ff1744;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    height: 20px;
+    transition: opacity 0.3s;
+}
+
+.transaction-actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.transaction-btn {
+    padding: 10px 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    flex: 1;
+}
+
+.transaction-btn:active {
+    transform: translateY(2px);
+}
+
+.btn-cancel {
+    background-color: #555;
+}
+.btn-cancel:hover { background-color: #666; }
+
+.btn-max {
+    background-color: #2196F3;
+}
+.btn-max:hover { background-color: #1976D2; }
+
+/* Tabs */
+.tabs-container {
+    display: flex;
+    gap: 15px;
+    margin-left: 20px;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.tab-btn:hover {
+    color: #ccc;
+}
+
+.tab-btn.active {
+    color: white;
+    border-bottom: 2px solid #00e676;
+}
+
+/* Watchlist Eye */
+.watchlist-toggle-btn {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 2rem;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: color 0.2s;
+}
+
+.watchlist-toggle-btn.watched {
+    color: #00e676;
+}
+.watchlist-toggle-btn:hover {
+    color: white;
+}
+
+/* Portfolio View */
+.portfolio-view {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+    padding: 20px;
+}
+
+.portfolio-stats-top {
+    background-color: #222;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #444;
+}
+
+.stat-line {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    color: #ccc;
+}
+.stat-line span {
+    color: white;
+    font-weight: bold;
+}
+
+.portfolio-list-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #222;
+    border-radius: 8px;
+    border: 1px solid #444;
+    overflow: hidden;
+}
+
+.portfolio-row {
+    display: flex;
+    padding: 15px;
+    border-bottom: 1px solid #333;
+    cursor: pointer;
+    align-items: center;
+}
+
+.portfolio-row:hover {
+    background-color: #333;
+}
+
+.port-col-name { flex: 2; font-weight: bold; display: flex; align-items: center; }
+.port-col-shares { flex: 1; text-align: center; color: #aaa; }
+.port-col-value { flex: 1; text-align: right; color: #00e676; font-weight: bold; }
+
+.unwatched-badge {
+    background-color: #444;
+    color: #aaa;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 10px;
+    font-weight: normal;
+}
+
+/* Recent Moves */
+.recent-moves-container {
+    margin-top: 15px;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #222;
+    border-radius: 6px;
+    border: 1px solid #444;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.recent-moves-container h4 {
+    margin: 0 0 10px 0;
+    font-size: 0.8rem;
+    color: #888;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.recent-moves-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.move-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #333;
+}
+
+.move-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.move-type.buy { color: #00e676; font-weight: bold; }
+.move-type.sell { color: #ff1744; font-weight: bold; }
+
+.move-details {
+    color: #ccc;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #666;
+}
+
+/* Active Players UI */
+.active-players-ui {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: rgba(20, 20, 20, 0.85);
+    border: 1px solid #444;
+    padding: 10px 20px;
+    border-radius: 20px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: slideDownRight 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    opacity: 0;
+    transform: translateY(-50px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+    pointer-events: auto;
+}
+
+@keyframes slideDownRight {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.active-pulse {
+    width: 12px;
+    height: 12px;
+    background-color: #00e676;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00e676;
+    animation: pulseActive 2s infinite;
+}
+
+@keyframes pulseActive {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.6; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Player Profile UI (Top Left) */
+.player-profile-ui {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: rgba(20, 20, 20, 0.85);
+    border: 1px solid #444;
+    padding: 8px 15px;
+    border-radius: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+    animation: slideDownLeft 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    pointer-events: auto;
+}
+
+@keyframes slideDownLeft {
+    from { opacity: 0; transform: translateY(-50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.profile-pic {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #00e676;
+    background-color: #333;
+}
+
+.profile-username {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+/* Bottom Right Sign In Button */
+.btn-open-auth {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background-color: #00e676;
+    color: #111;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 230, 118, 0.3);
+    transition: all 0.2s;
+    z-index: 100;
+    pointer-events: auto;
+}
+
+.btn-open-auth:hover {
+    background-color: #00c853;
+    transform: scale(1.05);
+}
+
+/* Bottom Right Sign Out Button */
+.btn-open-signout {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background-color: #ff1744;
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 23, 68, 0.3);
+    transition: all 0.2s;
+    z-index: 100;
+    pointer-events: auto;
+}
+
+.btn-open-signout:hover {
+    background-color: #d50000;
+    transform: scale(1.05);
+}
+
+/* Auth Modal Specifics */
+.auth-modal-content {
+    width: 400px;
+    height: auto;
+    padding: 30px;
+    text-align: center;
+}
+
+.auth-view h2 {
+    color: white;
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 2rem;
+    letter-spacing: 1px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.auth-input {
+    background-color: #1a1a1a;
+    border: 1px solid #444;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.auth-input:focus {
+    border-color: #00e676;
+}
+
+.auth-submit-btn {
+    background-color: #00e676;
+    color: #111;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}
+
+.auth-submit-btn:hover {
+    background-color: #00c853;
+}
+
+.auth-link {
+    color: #00e676;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.auth-link:hover {
+    color: #00c853;
+    text-decoration: underline;
+}
+
+.forgot-link {
+    align-self: flex-end;
+    margin-top: -5px;
+}
+
+.auth-footer {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+}
+
+.auth-toggle-text {
+    color: #888;
+    font-size: 0.95rem;
+}
+
+/* Player Profile UI (Top Left) */
+.player-profile-ui {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 100;
+}
+
+/* Specific text styling requests */
+.active-players-ui {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+#active-players-count {
+    color: #00e676;
+    font-size: 1.1rem;
+}
+
+.profile-username {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #fff;
+    text-transform: capitalize;
+}

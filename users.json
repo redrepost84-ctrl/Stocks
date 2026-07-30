@@ -1,0 +1,28 @@
+[
+  {
+    "id": "1785392386907",
+    "username": "Redrepost",
+    "email": "Redrepost",
+    "password": "$2b$10$orxfO3lCXdlsKn8STwdZv.joN11BKUn7kXQh9S2Oncl2kKM6oM6WK",
+    "sessionToken": "auth_17853923869070twdu3tme13j",
+    "money": 99.73999999999998,
+    "portfolio": {
+      "REDD": {
+        "shares": 0,
+        "avgPrice": 0
+      },
+      "REDI": {
+        "shares": 0,
+        "avgPrice": 0
+      },
+      "LEMO": {
+        "shares": 0,
+        "avgPrice": 0
+      },
+      "EPIC": {
+        "shares": 0,
+        "avgPrice": 0
+      }
+    }
+  }
+]

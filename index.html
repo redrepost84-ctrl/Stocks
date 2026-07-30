@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$tocks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="chartCanvas"></canvas>
+    
+    <div class="ui-container">
+        <div class="title-container">
+            <img id="game-title" class="ui-element" src="Assets/Sprites/Icons/GameTitle.png" alt="$tocks">
+            <div id="player-money-display" class="money-display">$100</div>
+        </div>
+        <div class="buttons-container">
+            <div id="btn-stocks" class="ui-element button-wrapper">
+                <img class="button-icon" src="Assets/Sprites/Icons/Stocks.png" alt="Stocks">
+                <span class="button-label">Stocks</span>
+            </div>
+            <div id="btn-portfolio" class="ui-element button-wrapper">
+                <img class="button-icon" src="Assets/Sprites/Icons/Portfolio.png" alt="Portfolio">
+                <span class="button-label">Portfolio</span>
+            </div>
+            <div id="btn-tutorial" class="ui-element button-wrapper">
+                <img class="button-icon" src="Assets/Sprites/Icons/Tutorial.png" alt="Tutorial">
+                <span class="button-label">Tutorial</span>
+            </div>
+        </div>
+        
+        <!-- Auth UI: Profile (Top Left) -->
+        <div id="player-profile-ui" class="player-profile-ui hidden">
+            <img class="profile-pic" src="Assets/Sprites/Icons/Portfolio.png" alt="Profile">
+            <span id="profile-username" class="profile-username">Username</span>
+        </div>
+
+        <!-- Auth UI: Sign In/Out Buttons (Bottom Right) -->
+        <button id="btn-open-auth" class="btn-open-auth">Sign In</button>
+        <button id="btn-open-signout" class="btn-open-signout hidden">Sign Out</button>
+
+
+        <div id="active-players-ui" class="active-players-ui" style="display: flex; flex-direction: column; gap: 5px; align-items: flex-end;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <span class="active-pulse" style="background-color: #00ff00; box-shadow: 0 0 8px #00ff00;"></span>
+                <span id="active-players-count">1</span> Online
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; color: #ffcc00;">
+                <span class="active-pulse" style="background-color: #ffcc00; box-shadow: 0 0 8px #ffcc00;"></span>
+                <span id="active-bots-count" style="color: #ffcc00;">10,245</span> Bots
+            </div>
+        </div>
+    </div>
+
+    <!-- Tutorial Modal -->
+    <div id="tutorial-modal" class="modal hidden">
+        <div class="modal-content" style="max-width: 600px; height: auto; max-height: 80vh;">
+            <div class="modal-topbar">
+                <h2>How to Play $tocks</h2>
+                <div class="topbar-actions">
+                    <button id="close-tutorial" class="close-btn">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body" style="padding: 30px; overflow-y: auto; line-height: 1.6; font-size: 1.1rem;">
+                <h3 style="color: #00e676; margin-bottom: 15px;">The Core Loop</h3>
+                <p style="margin-bottom: 15px;">Welcome to <strong>$tocks</strong>! The game is very simple: buy low, sell high, and try to make as much money as possible.</p>
+                <ol style="margin-bottom: 20px; margin-left: 20px; display: flex; flex-direction: column; gap: 10px;">
+                    <li><strong>Discover:</strong> Click the <em>Stocks</em> button to browse all available drawings. Each drawing is its own stock.</li>
+                    <li><strong>Buy:</strong> Click on a stock you like. If you think the price will go up, buy some shares with your starting money.</li>
+                    <li><strong>Wait:</strong> Watch the live chart! The thousands of active players and bots online are constantly buying and selling, pushing the price up and down dynamically.</li>
+                    <li><strong>Sell:</strong> When the price is higher than what you paid, sell your shares to lock in your profit!</li>
+                </ol>
+                <h3 style="color: #00e676; margin-bottom: 15px;">Tips</h3>
+                <ul style="margin-left: 20px; display: flex; flex-direction: column; gap: 10px;">
+                    <li>Keep an eye on the <strong>Volume</strong>. Stocks with high volume are being actively traded by the players and bots!</li>
+                    <li>Check your <strong>Portfolio</strong> to see your net worth and exactly how much profit (or loss) you've made so far.</li>
+                    <li>Sign up for an account to save your balance forever, otherwise you'll play as a Guest!</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stocks Modal -->
+    <div id="stocks-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-topbar">
+                <button id="portfolio-back-btn" class="icon-btn hidden" style="font-size: 2rem;">&#8592;</button>
+                <div class="tabs-container" id="modal-tabs">
+                    <button id="tab-discover" class="tab-btn active">Discover</button>
+                    <button id="tab-watchlist" class="tab-btn">Watchlist</button>
+                </div>
+                <div style="flex: 1;"></div>
+                <div class="search-container">
+                    <span class="search-icon">&#128269;</span>
+                    <input type="text" id="search-input" placeholder="Search (name or Symbol)">
+                </div>
+                <div class="sort-container" style="margin-left: 15px; display: flex; align-items: center;">
+                    <span style="color: #888; margin-right: 5px; font-size: 0.9rem;">Sort by:</span>
+                    <button id="btn-sort-toggle" class="btn" style="padding: 5px 10px; font-size: 0.9rem; background: #333; border: 1px solid #555; color: white; border-radius: 4px; cursor: pointer;">Highest Price</button>
+                </div>
+                <div class="topbar-actions">
+                    <button id="refresh-stocks" class="icon-btn">&#x21BB;</button>
+                    <button id="close-stocks" class="close-btn">&times;</button>
+                </div>
+            </div>
+            
+            <div id="view-discover" class="modal-body-split">
+                <div class="preview-sidebar-container">
+                    <div class="list-header-spacer"></div>
+                    <div class="preview-scroll-area" id="preview-list">
+                        <!-- Preview Images injected via JS -->
+                    </div>
+                </div>
+                <div class="main-list-container">
+                    <div class="list-header">
+                        <div class="col-symbol">SYMBOL</div>
+                        <div class="col-name">NAME</div>
+                        <div class="col-price">PRICE</div>
+                    </div>
+                    <div class="scrollable-list" id="stocks-list">
+                        <!-- Rows injected via JS -->
+                    </div>
+                </div>
+            </div>
+            <div id="discover-pagination" class="pagination" style="display: flex; justify-content: center; align-items: center; gap: 15px; padding: 10px; border-top: 2px solid #333;">
+                <button id="btn-page-prev" class="icon-btn" style="background: #333; padding: 5px 15px; border-radius: 4px; cursor: pointer;">&lt;</button>
+                <span id="page-info-text" class="page-info">1 / 1</span>
+                <button id="btn-page-next" class="icon-btn" style="background: #333; padding: 5px 15px; border-radius: 4px; cursor: pointer;">&gt;</button>
+            </div>
+
+            <!-- Portfolio/Watchlist View -->
+            <div id="view-portfolio" class="portfolio-view hidden">
+                <div class="portfolio-stats-top">
+                    <div class="stat-line">Balance: $<span id="port-balance">0.00</span></div>
+                    <div class="stat-line">Net Worth: $<span id="port-networth">0.00</span></div>
+                    <div class="stat-line">Total Shares: <span id="port-shares">0</span></div>
+                    <div class="stat-line">Total Profit: <span id="port-profit" class="profit-neutral">+$0.00</span></div>
+                </div>
+                <div class="portfolio-list-container">
+                    <div class="portfolio-list-header" style="display: flex; padding: 0 15px; height: 40px; align-items: center; font-weight: bold; color: #888; text-transform: uppercase; font-size: 0.9rem; border-bottom: 2px solid #333;">
+                        <div class="col-name" style="flex: 2;">Name</div>
+                        <div class="col-shares" style="flex: 1; text-align: center;">Shares</div>
+                        <div class="col-value" style="flex: 1; text-align: right;">Value</div>
+                    </div>
+                    <div class="scrollable-list" id="portfolio-list">
+                        <!-- Portfolio rows injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Stock Modal -->
+    <div id="stock-detail-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="detail-topbar">
+                <div class="topbar-left">
+                    <button id="detail-back-btn" class="back-btn">&larr; Back</button>
+                </div>
+                <div class="topbar-right">
+                    <span id="detail-player-money" class="money-display small-money">$100</span>
+                    <button id="detail-close-btn" class="close-btn">&times;</button>
+                </div>
+            </div>
+            
+            <div class="detail-body-split">
+                <!-- Left Panel -->
+                <div class="detail-left-panel">
+                    <h2 id="detail-stock-name" class="detail-stock-title">Stock Name</h2>
+                    <div class="chart-header">
+                        <span>Price: <span id="chart-price-label">0</span></span>
+                        <span>Volume: <span id="chart-volume-label">0</span></span>
+                        <span>Date: <span id="chart-date-label">00/00/0000</span></span>
+                        <span class="range-container">
+                            Range: <button id="chart-range-btn" class="range-btn">1m</button>
+                        </span>
+                        <span id="chart-time-label">00:00:00</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="detail-chart-canvas"></canvas>
+                    </div>
+                    
+                    <div class="trading-panel">
+                        <div class="trading-buttons">
+                            <button id="btn-buy" class="trade-btn btn-buy">Buy</button>
+                            <button id="btn-sell" class="trade-btn btn-sell">Sell</button>
+                        </div>
+                        <div class="trading-stats">
+                            <div class="stat-row">Shares: <span id="stat-shares">0</span></div>
+                            <div class="stat-row">Value: $<span id="stat-value">0</span></div>
+                            <div class="stat-row">Profit: <span id="stat-profit" class="profit-neutral">$0</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Panel -->
+                <div class="detail-right-panel" id="detail-right-panel">
+                    <!-- Default View -->
+                    <div id="detail-preview-view">
+                        <div class="detail-preview-frame">
+                            <img id="detail-preview-img" src="" alt="Preview">
+                        </div>
+                        <div id="detail-symbol" class="detail-symbol">SYM</div>
+                        <div id="detail-current-price" class="detail-price">$0</div>
+                        <button id="btn-watchlist-toggle" class="watchlist-toggle-btn">&#128065;</button>
+                        
+                        <div id="recent-moves-container" class="recent-moves-container hidden">
+                            <h4>Recent Moves</h4>
+                            <div class="recent-moves-header" style="display: flex; padding: 0 5px; height: 25px; align-items: center; font-weight: bold; color: #888; text-transform: uppercase; font-size: 0.7rem; border-bottom: 1px solid #333;">
+                                <div style="flex: 1;">Type</div>
+                                <div style="flex: 1; text-align: center;">Shares</div>
+                                <div style="flex: 1; text-align: right;">Price</div>
+                            </div>
+                            <div id="recent-moves-list" class="recent-moves-list">
+                                <!-- JS injected moves here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Transaction View -->
+                    <div id="detail-transaction-view" class="hidden">
+                        <h3 id="transaction-title">How many shares would you like to Buy?</h3>
+                        <div class="transaction-input-container">
+                            <input type="number" id="transaction-input" min="1" placeholder="1">
+                        </div>
+                        <div id="transaction-error" class="transaction-error hidden">You dont have enough money :c</div>
+                        <div class="transaction-actions">
+                            <button id="btn-max-transaction" class="transaction-btn btn-max">Max</button>
+                            <button id="btn-confirm-transaction" class="transaction-btn">Confirm</button>
+                            <button id="btn-cancel-transaction" class="transaction-btn btn-cancel">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal hidden">
+        <div class="modal-content auth-modal-content">
+            <button id="close-auth" class="close-btn auth-close-btn">&times;</button>
+            
+            <!-- Sign In View -->
+            <div id="auth-signin-view" class="auth-view">
+                <h2>Sign In</h2>
+                <div class="auth-form">
+                    <input type="text" id="signin-username" placeholder="Username" class="auth-input">
+                    <input type="password" id="signin-password" placeholder="Password" class="auth-input">
+                    <a href="#" class="auth-link forgot-link">Forgot Password?</a>
+                    <div id="signin-error" class="transaction-error hidden" style="margin-top: 5px;"></div>
+                    <button id="btn-submit-signin" class="auth-submit-btn">Login</button>
+                </div>
+                <div class="auth-footer">
+                    <span class="auth-toggle-text">Don't have an account? <a href="#" id="link-goto-signup" class="auth-link">Sign Up</a></span>
+                </div>
+            </div>
+
+            <!-- Sign Up View -->
+            <div id="auth-signup-view" class="auth-view hidden">
+                <h2>Sign Up</h2>
+                <div class="auth-form">
+                    <input type="text" id="signup-username" placeholder="Username" class="auth-input">
+                    <input type="email" id="signup-email" placeholder="Email" class="auth-input">
+                    <input type="password" id="signup-password" placeholder="Create Password" class="auth-input">
+                    <input type="password" id="signup-confirm-password" placeholder="Confirm Password" class="auth-input">
+                    <div id="signup-error" class="transaction-error hidden" style="margin-top: 5px;"></div>
+                    <button id="btn-submit-signup" class="auth-submit-btn">Sign Up</button>
+                </div>
+                <div class="auth-footer">
+                    <span class="auth-toggle-text">Already have an account? <a href="#" id="link-goto-signin" class="auth-link">Sign In</a></span>
+                </div>
+            </div>
+
+            <!-- Forgot Password View -->
+            <div id="auth-forgot-view" class="auth-view hidden">
+                <h2>Recover Account</h2>
+                <div class="auth-form">
+                    <input type="email" id="forgot-email" placeholder="Account Email" class="auth-input">
+                    <div id="forgot-error" class="transaction-error hidden" style="margin-top: 5px;"></div>
+                    <button id="btn-submit-forgot" class="auth-submit-btn">Send Recovery Code</button>
+                </div>
+                <div class="auth-footer">
+                    <span class="auth-toggle-text"><a href="#" id="link-backto-signin-1" class="auth-link">&larr; Back to Sign In</a></span>
+                </div>
+            </div>
+
+            <!-- Verify Code View -->
+            <div id="auth-verify-view" class="auth-view hidden">
+                <h2>Verify Code</h2>
+                <div class="auth-form">
+                    <span style="color: #aaa; font-size: 0.9rem; margin-bottom: 10px;">Check your email for the 6-digit code.</span>
+                    <input type="text" id="verify-code" placeholder="6-Digit Code" class="auth-input" style="text-align: center; letter-spacing: 5px; font-size: 1.5rem;">
+                    <div id="verify-error" class="transaction-error hidden" style="margin-top: 5px;"></div>
+                    <button id="btn-submit-verify" class="auth-submit-btn">Verify</button>
+                </div>
+                <div class="auth-footer">
+                    <span class="auth-toggle-text"><a href="#" id="link-backto-signin-2" class="auth-link">&larr; Back to Sign In</a></span>
+                </div>
+            </div>
+
+            <!-- Reset Password View -->
+            <div id="auth-reset-view" class="auth-view hidden">
+                <h2>Reset Password</h2>
+                <div class="auth-form">
+                    <input type="password" id="reset-password" placeholder="New Password" class="auth-input">
+                    <input type="password" id="reset-confirm-password" placeholder="Confirm New Password" class="auth-input">
+                    <div id="reset-error" class="transaction-error hidden" style="margin-top: 5px;"></div>
+                    <button id="btn-submit-reset" class="auth-submit-btn">Reset Password</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Out Modal -->
+    <div id="signout-modal" class="modal hidden">
+        <div class="modal-content auth-modal-content">
+            <h2>Are you sure you want to sign out?</h2>
+            <div class="auth-form" style="display: flex; flex-direction: row; justify-content: center; gap: 15px; margin-top: 20px;">
+                <button id="btn-confirm-signout" class="auth-submit-btn" style="background-color: #ff1744; width: 100px;">Yes</button>
+                <button id="btn-cancel-signout" class="auth-submit-btn" style="background-color: #555; width: 100px;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Modal -->
+    <div id="update-modal" class="modal hidden">
+        <div class="modal-content auth-modal-content" style="text-align: center; max-width: 400px; padding: 30px;">
+            <h2 style="color: #00e676; font-size: 2rem; margin-bottom: 10px;">Update Available!</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 20px;">A new version of $tocks is ready to download.</p>
+            <p id="update-version-text" style="color: #888; margin-bottom: 25px; font-size: 0.9rem;">Current: 1.0.0 | Latest: ???</p>
+            
+            <div id="update-progress-container" class="hidden" style="margin-bottom: 20px;">
+                <p id="update-status-text" style="color: #fff; margin-bottom: 10px;">Downloading...</p>
+                <div style="width: 100%; height: 10px; background: #333; border-radius: 5px; overflow: hidden;">
+                    <div id="update-progress-bar" style="width: 0%; height: 100%; background: #00e676; transition: width 0.2s;"></div>
+                </div>
+            </div>
+
+            <div id="update-buttons" style="display: flex; gap: 10px; justify-content: center;">
+                <button id="btn-ignore-update" class="ui-element" style="background: rgba(255, 50, 50, 0.2); border: 2px solid #ff3232; color: #ff3232; padding: 10px 20px; font-size: 1rem; border-radius: 10px; cursor: pointer; text-transform: uppercase; font-weight: bold; width: 100%;">Later</button>
+                <button id="btn-download-update" class="ui-element" style="background: rgba(0, 230, 118, 0.2); border: 2px solid #00e676; color: #00e676; padding: 10px 20px; font-size: 1rem; border-radius: 10px; cursor: pointer; text-transform: uppercase; font-weight: bold; width: 100%;">Update Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="http://localhost:3000/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
