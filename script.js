@@ -383,7 +383,7 @@ updateMoneyDisplay();
 
 function openDetailModal(stock) {
     currentActiveStock = stock;
-    if (!portfolio[stock.symbol]) portfolio[stock.symbol] = { shares: 0, averageBuyPrice: 0 };
+    if (!portfolio[stock.symbol]) portfolio[stock.symbol] = { shares: 0, avgPrice: 0 };
     
     document.getElementById('detail-stock-name').textContent = stock.name;
     document.getElementById('detail-symbol').textContent = stock.symbol;
@@ -446,8 +446,8 @@ detailCloseBtn.addEventListener('click', () => {
 function updateTradingPanel() {
     if (!currentActiveStock) return;
     const p = portfolio[currentActiveStock.symbol];
-    const value = p.shares * currentActiveStock.price;
-    const profit = p.shares > 0 ? (currentActiveStock.price - p.averageBuyPrice) * p.shares : 0;
+    const value = p.shares * p.avgPrice;
+    const profit = p.shares > 0 ? (currentActiveStock.price - p.avgPrice) * p.shares : 0;
     
     document.getElementById('stat-shares').textContent = p.shares;
     document.getElementById('stat-value').textContent = value.toFixed(2);
@@ -1219,11 +1219,11 @@ function renderPortfolioList() {
     let totalProfit = 0;
     
     allStocks.forEach(stock => {
-        const p = portfolio[stock.symbol] || { shares: 0, averageBuyPrice: 0 };
+        const p = portfolio[stock.symbol] || { shares: 0, avgPrice: 0 };
         const isWatched = watchlist[stock.symbol];
         
-        const value = p.shares * stock.price;
-        const profit = p.shares > 0 ? (stock.price - p.averageBuyPrice) * p.shares : 0;
+        const value = p.shares * p.avgPrice;
+        const profit = p.shares > 0 ? (stock.price - p.avgPrice) * p.shares : 0;
         
         totalValue += value;
         totalShares += p.shares;
