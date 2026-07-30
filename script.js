@@ -1268,7 +1268,7 @@ function renderPortfolioList() {
 // --- Auto-Updater Logic ---
 const CURRENT_VERSION = "1.0.0";
 // REPLACE THIS URL with your direct link to the version.json file on Google Drive or your server.
-const VERSION_CHECK_URL = "https://raw.githubusercontent.com/placeholder/version.json"; 
+const VERSION_CHECK_URL = "https://raw.githubusercontent.com/redrepost84-ctrl/Stocks/master/version.json";
 
 let downloadLink = "";
 
